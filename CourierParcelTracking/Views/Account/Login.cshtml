@@ -1,0 +1,49 @@
+@model CourierParcelTracking.Models.LoginViewModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login — CourierParcelTracking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/apple.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <a href="@Url.Action("Track", "Parcel")" class="nav-brand">CourierParcelTracking</a>
+            <a href="@Url.Action("Track", "Parcel")" style="color:#fff;font-size:12px;">Track Parcel</a>
+        </div>
+    </nav>
+
+    <section class="login-section">
+        <div class="login-card card">
+            <h1 class="section-heading" style="text-align:center;margin-bottom:8px;">Sign In</h1>
+            <p class="text-muted" style="text-align:center;margin-bottom:28px;">Courier Parcel Management</p>
+
+            @if (Model != null && !string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="banner-error">@Model.ErrorMessage</div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label class="form-label" for="Email">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "admin@courier.com" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "field-validation-error" })
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="Password">Password</label>
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "field-validation-error" })
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;margin-top:8px;">Sign In</button>
+            }
+            <p class="caption text-muted" style="text-align:center;margin-top:20px;">Default: admin@courier.com / admin123</p>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+.vs/
+packages/
+*.suo
+*.cache
+*.dbmdl
+*.publishsettings
+*.pdb
